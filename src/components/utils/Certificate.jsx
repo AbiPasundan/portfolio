@@ -1,9 +1,26 @@
 // certificate
 import dicoding1 from "@/assets/img/certificate/dicoding.png"
 import dicoding2 from "@/assets/img/certificate/dicoding2.jpeg"
+import koda from "@/assets/img/certificate/koda.png"
 import CertificateCard from "./CertificateCard";
 
 const certificates = [
+    {
+        id: 6,
+        title: "Menguasai PostgreSQL",
+        issuer: "Udemy",
+        date: "2026",
+        img: "https://udemy-certificate.s3.amazonaws.com/image/UC-9ad35679-95a9-4276-9313-3f2e0285e478.jpg?v=1776441673000",
+        credential: "https://www.udemy.com/certificate/UC-9ad35679-95a9-4276-9313-3f2e0285e478/"
+    },
+    {
+        id: 5,
+        title: "Koda Software Engineering Bootcamp",
+        issuer: "Koda Academy",
+        date: "2026",
+        img: koda,
+        credential: "https://muhamad-wildan-nursyamsi.tiiny.site/"
+    },
     {
         id: 1,
         title: "Sertifikat Kelas Algoritma dan Pemrograman Dasar",
