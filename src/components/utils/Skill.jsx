@@ -1,3 +1,20 @@
+import { BiGitBranch } from "react-icons/bi";
+import { AiFillGitlab } from "react-icons/ai";
+import { AiFillGithub } from "react-icons/ai";
+import { SiNginx } from "react-icons/si";
+import { SiMariadb } from "react-icons/si";
+import { SiNestjs } from "react-icons/si";
+import { SiVercel } from "react-icons/si";
+import { SiSupabase } from "react-icons/si";
+import { DiMysql } from "react-icons/di";
+import { DiNpm } from "react-icons/di";
+import { SiExpress } from "react-icons/si";
+import { SiTypescript } from "react-icons/si";
+import { IoLogoJavascript } from "react-icons/io";
+import { SiRailway } from "react-icons/si";
+import { SiNetlify } from "react-icons/si";
+import { SiPhp } from "react-icons/si";
+import { FaLaravel } from "react-icons/fa";
 import { RiTailwindCssFill } from "react-icons/ri";
 import { FaReact, FaNodeJs } from "react-icons/fa";
 import { FaGolang } from "react-icons/fa6";
@@ -15,27 +32,47 @@ import { AiOutlineHtml5 } from "react-icons/ai";
 import { FaBootstrap } from "react-icons/fa";
 
 const skills = [
+    { name: 'React', level: 'Expert', icon: <FaReact /> },
+    { name: 'Javscript', level: 'Expert', icon: <IoLogoJavascript /> },
+    { name: 'Typescript', level: 'Expert', icon: <SiTypescript /> },
+    { name: 'Node.js', level: 'Expert', icon: <FaNodeJs /> },
+    { name: 'Express JS', level: 'Expert', icon: <SiExpress /> },
+    { name: 'Nest JS', level: 'Expert', icon: <SiNestjs /> },
+    { name: 'NPM', level: 'Expert', icon: <DiNpm /> },
+    { name: 'nginx', level: 'Intermediate', icon: <SiNginx /> },
+
+    { name: 'Go', level: 'Intermediate', icon: <FaGolang /> },
+    { name: 'Swagger', level: 'Intermediate', icon: <SiSwagger /> },
+
+    { name: 'Netlify', level: 'Intermediate', icon: <SiNetlify /> },
+    { name: 'Railway', level: 'Intermediate', icon: <SiRailway /> },
+    { name: 'Vercel', level: 'Intermediate', icon: <SiVercel /> },
+    { name: 'Linux', level: 'Intermediate', icon: <FaLinux /> },
+    { name: 'MXLinux', level: 'Intermediate', icon: <SiMxlinux /> },
+    { name: 'Docker', level: 'Intermediate', icon: <GrDocker /> },
+    { name: 'Git', level: 'Intermediate', icon: <BiGitBranch /> },
+    { name: 'Github', level: 'Intermediate', icon: <AiFillGithub /> },
+    { name: 'Gitlab', level: 'Intermediate', icon: <AiFillGitlab /> },
+
+    { name: 'Redis', level: 'Intermediate', icon: <SiRedis /> },
+    { name: 'Redux', level: 'Intermediate', icon: <SiRedux /> },
+    { name: 'MariaDB', level: 'Intermediate', icon: <SiMariadb /> },
+    { name: 'MySQL', level: 'Intermediate', icon: <DiMysql /> },
+    { name: 'Postgresql', level: 'Expert', icon: <DiPostgresql /> },
+    { name: 'Supabase', level: 'Intermediate', icon: <SiSupabase /> },
+
     { name: 'HTML', level: 'Expert', icon: <AiOutlineHtml5 /> },
     { name: 'CSS', level: 'Expert', icon: <DiCss3 /> },
     { name: 'Bootstrap', level: 'Expert', icon: <FaBootstrap /> },
     { name: 'Tailwind', level: 'Expert', icon: <RiTailwindCssFill /> },
-    { name: 'React', level: 'Intermediate', icon: <FaReact /> },
-    { name: 'Node.js', level: 'Intermediate', icon: <FaNodeJs /> },
-
-    { name: 'Go', level: 'Intermediate', icon: <FaGolang /> },
-    { name: 'Swagger', level: 'Intermediate', icon: <SiSwagger /> },
-    { name: 'Postgresql', level: 'Intermediate', icon: <DiPostgresql /> },
-
-    { name: 'Linux', level: 'Intermediate', icon: <FaLinux /> },
-    { name: 'MXLinux', level: 'Intermediate', icon: <SiMxlinux /> },
-    { name: 'Docker', level: 'Intermediate', icon: <GrDocker /> },
-    { name: 'Redis', level: 'Intermediate', icon: <SiRedis /> },
-    { name: 'Redux', level: 'Intermediate', icon: <SiRedux /> },
 
     { name: 'Vscode', level: 'Intermediate', icon: <TbBrandVscode /> },
+    { name: 'Laravel', level: 'Intermediate', icon: <FaLaravel /> },
+    { name: 'PHP', level: 'Intermediate', icon: <SiPhp /> },
     { name: 'KDE Plasma', level: 'Intermediate', icon: <SiKde /> },
-
 ];
+
+
 
 function Skill() {
     return (
