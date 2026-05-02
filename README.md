@@ -1,5 +1,11 @@
 # Portfolio Website
 
+<div align="center">
+
+![Javascript](https://img.shields.io/badge/Javascript-F7DF1E?style=for-the-badge&logo=Javascript&logoColor=323330) ![NodeJs](https://img.shields.io/badge/NodeJs-F7DF1E?style=for-the-badge&logo=NodeJs&logoColor=323330) ![tailwindcss](https://img.shields.io/badge/tailwindcss-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=0F172A) ![React](https://img.shields.io/badge/React-61DBFB?style=for-the-badge&logo=React&logoColor=282C34)
+
+</div>
+
 Modern personal portfolio website built using ReactJS and Tailwind CSS.
 
 This project showcases personal projects, skills, experience, and contact information in a clean, responsive interface optimized for desktop and mobile devices.
@@ -8,29 +14,12 @@ This project showcases personal projects, skills, experience, and contact inform
 
 ## Preview
 
-### Light Mode
-
 <div style="display: flex; align-items: center; justify-content: center;">
-  <img src="public/lighmode.png" alt="Light Mode" />
+
+  ![Demo Main Page](/public/project.gif)
+  ![Demo Contact Page](/public/contact.gif)
+
 </div>
-
-<!-- ![Light Mode](public/lighmode.png) -->
-
-### Dark Mode
-
-<div style="display: flex; align-items: center; justify-content: center;">
-  <img src="public/darkmode.png" alt="Light Mode" />
-</div>
-
-<!-- ![Dark Mode](public/darkmode.png) -->
-
-### Mobile View
-
-<div style="display: flex; align-items: center; justify-content: center;">
-  <img src="public/mobile.png" alt="Light Mode" />
-</div>
-
-<!-- ![Mobile View](public/mobile.png) -->
 
 ---
 
