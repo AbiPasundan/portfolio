@@ -14,9 +14,10 @@ This project showcases personal projects, skills, experience, and contact inform
 
 ## Preview
 
-<div style="display: flex; align-items: center; justify-content: center;">
+<div style="display: flex; align-items: center; justify-content: center; gap: 20px;">
 
   ![Demo Main Page](/public/project.gif)
+
   ![Demo Contact Page](/public/contact.gif)
 
 </div>
