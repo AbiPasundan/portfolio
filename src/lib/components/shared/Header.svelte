@@ -2,6 +2,8 @@
     import github from "../../../assets/icons/github.svg";
     import dailydev from "../../../assets/icons/dailydev.svg";
     import linkedin from "../../../assets/icons/linkedin.svg";
+    import download from "../../../assets/icons/download.svg";
+    import cv from "/CV-Muhamad-Wildan-Nursyamsi.pdf"
 </script>
 
 <div class="flex flex-col items-center pt-12 pb-8 px-6 text-center">
@@ -53,7 +55,6 @@
         </a>
     </div>
 
-    <!-- <HeroWorkExperient /> -->
     <div class="grid grid-cols-3 gap-8 mt-10 w-full max-w-lg">
         <div>
             <p class="text-xl font-bold">3</p>
@@ -75,5 +76,18 @@
         </div>
     </div>
 
-    <!-- <HeroLink /> -->
+    <div class="flex gap-4 mt-10">
+        <a
+            href={cv}
+            download="CV - Muhamad Wildan Nursyamsi.pdf"
+            class="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold py-4 px-8 rounded-2xl transition-all shadow-lg shadow-yellow-400/20 active:scale-95"
+        >
+            Download CV <img src={download} alt="download">
+        </a>
+        <span
+            class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold py-4 px-8 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-slate-700"
+        >
+            Contact me
+        </span>
+    </div>
 </div>
