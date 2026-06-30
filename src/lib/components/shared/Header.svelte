@@ -1,0 +1,59 @@
+<script lang="ts">
+    import github from "../../../assets/icons/github.svg";
+    import dailydev from "../../../assets/icons/dailydev.svg";
+    import linkedin from "../../../assets/icons/linkedin.svg";
+</script>
+
+<div class="flex flex-col items-center pt-12 pb-8 px-6 text-center">
+    <div class="relative group">
+        <div
+            class="w-32 h-32 rounded-full border-4 border-yellow-400 p-1 overflow-hidden"
+        >
+            <img
+                src="https://wildan-nursyamsi.netlify.app/assets/masjid-mlnMq4_N.png"
+                alt="Wildan Nursyamsi"
+                class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500"
+            />
+        </div>
+    </div>
+
+    <h1 class="mt-4 text-3xl font-bold tracking-tight">Wildan Nursyamsi</h1>
+    <p class="text-slate-500 dark:text-slate-400 font-medium">
+        Software Engineer
+    </p>
+
+    <!-- <HeroSocialMedia /> -->
+    <div class="flex gap-4 mt-4 text-slate-400">
+        <a href="https://github.com/AbiPasundan" target="_blank">
+            <img
+                src={github}
+                class="hover:text-black dark:hover:text-white cursor-pointer"
+                alt="test"
+                width="26"
+            />
+        </a>
+        <a href="https://daily.dev/wildannursyamsi" target="_blank">
+            <img
+                src={dailydev}
+                class="hover:text-black dark:hover:text-white cursor-pointer"
+                alt="test"
+                width="26"
+            />
+        </a>
+        <a
+            href="https://linkedin.com/in/muhamad-wildan-nursyamsi"
+            target="_blank"
+        >
+            <img
+                src={linkedin}
+                class="hover:text-black dark:hover:text-white cursor-pointer"
+                alt="test"
+                width="26"
+            />
+        </a>
+    </div>
+
+    <!-- <HeroWorkExperient /> -->
+
+    <!-- <HeroLink /> -->
+</div>
