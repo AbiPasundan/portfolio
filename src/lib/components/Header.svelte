@@ -3,10 +3,18 @@
     import dailydev from "../../assets/icons/dailydev.svg";
     import linkedin from "../../assets/icons/linkedin.svg";
     import download from "../../assets/icons/download.svg";
-    import cv from "/CV-Muhamad-Wildan-Nursyamsi.pdf"
+    import cv from "/CV-Muhamad-Wildan-Nursyamsi.pdf";
+    import { theme } from "../theme.svelte";
 </script>
 
 <div class="flex flex-col items-center pt-12 pb-8 px-6 text-center">
+    <button
+        onclick={() => theme.toggle()}
+        aria-label="Ganti tema"
+        class="absolute right-6 top-6 rounded-full bg-muted p-2"
+    >
+        {theme.value === "dark" ? "☀️" : "🌙"}
+    </button>
     <div class="relative group">
         <div
             class="w-32 h-32 rounded-full border-4 border-yellow-400 p-1 overflow-hidden"
@@ -82,7 +90,7 @@
             download="CV - Muhamad Wildan Nursyamsi.pdf"
             class="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold py-4 px-8 rounded-2xl transition-all shadow-lg shadow-yellow-400/20 active:scale-95"
         >
-            Download CV <img src={download} alt="download">
+            Download CV <img src={download} alt="download" />
         </a>
         <span
             class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold py-4 px-8 rounded-2xl transition-all active:scale-95 border border-transparent dark:border-slate-700"
