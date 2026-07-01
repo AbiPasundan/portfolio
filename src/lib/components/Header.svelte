@@ -1,8 +1,8 @@
 <script lang="ts">
-    import github from "../../../assets/icons/github.svg";
-    import dailydev from "../../../assets/icons/dailydev.svg";
-    import linkedin from "../../../assets/icons/linkedin.svg";
-    import download from "../../../assets/icons/download.svg";
+    import github from "../../assets/icons/github.svg";
+    import dailydev from "../../assets/icons/dailydev.svg";
+    import linkedin from "../../assets/icons/linkedin.svg";
+    import download from "../../assets/icons/download.svg";
     import cv from "/CV-Muhamad-Wildan-Nursyamsi.pdf"
 </script>
 
