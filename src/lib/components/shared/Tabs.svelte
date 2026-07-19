@@ -8,15 +8,15 @@
 </script>
 
 <div
-    class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-8 max-w-md mx-auto"
+    class="flex p-1 bg-muted rounded-2xl mb-8 max-w-md mx-auto"
 >
     {#each tabs as tab}
         <button
             onclick={() => (tabState.active = tab.id)}
             class="flex-1 py-3 rounded-xl transition-all font-semibold
                 {tabState.active === tab.id
-                ? 'bg-white dark:bg-slate-700 shadow-md'
-                : 'text-slate-500'}"
+                ? 'bg-card text-content shadow-md'
+                : 'text-content-muted hover:text-content'}"
         >
             {tab.label}
         </button>
