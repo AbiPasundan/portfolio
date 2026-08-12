@@ -1,28 +1,55 @@
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-    <div
-        class="flex flex-col bg-muted border border-border rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/20 group"
+<script lang="ts">
+    import Icon from "@iconify/svelte";
+
+    interface Props {
+        title: string;
+        description: string;
+        link: string;
+        img: string;
+        techStack?: string[];
+    }
+
+    let { title, description, link, img, techStack = [] }: Props = $props();
+</script>
+
+<article
+    class="flex flex-col bg-muted border border-border rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/20 group"
+>
+    <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${title}`}
+        class="relative block aspect-video overflow-hidden"
     >
         <img
-            src="https://wildan-nursyamsi.netlify.app/assets/masjid-mlnMq4_N.png"
-            alt="test"
+            src={img}
+            alt={title}
+            loading="lazy"
             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
         />
-
-        <div class="p-6 flex flex-col grow">
-            <h3 class="text-content text-xl font-bold mb-1">title</h3>
-            <p class="text-content-secondary text-sm mb-6 grow">description</p>
-            <div class="flex items-center gap-3 mt-auto">
-                <div
-                    class="p-2 bg-card/70 rounded-full text-content-secondary hover:text-content hover:bg-card transition-colors"
-                >
-                    a
-                </div>
-                <div
-                    class="p-2 bg-card/70 rounded-full text-content-secondary hover:text-content hover:bg-card transition-colors"
-                >
-                    b
-                </div>
-            </div>
+        <div
+            aria-hidden="true"
+            class="absolute top-4 right-4 bg-card/80 backdrop-blur-xs p-2 rounded-full text-content opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        >
+            <Icon icon="tabler:external-link" width={20} />
         </div>
+    </a>
+
+    <div class="p-6 flex flex-col grow">
+        <h3 class="text-content text-xl font-bold mb-1">{title}</h3>
+        <p class="text-content-secondary text-sm mb-6 grow">{description}</p>
+
+        {#if techStack.length > 0}
+            <div class="flex flex-wrap items-center gap-3 mt-auto">
+                {#each techStack as tech}
+                    <div
+                        class="p-2 bg-card/70 rounded-full hover:bg-card transition-colors"
+                    >
+                        <Icon icon={tech} width={24} height={24} />
+                    </div>
+                {/each}
+            </div>
+        {/if}
     </div>
-</div>
+</article>
