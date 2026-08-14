@@ -1,15 +1,24 @@
 <script lang="ts">
     import Icon from "@iconify/svelte";
+    import Badge from "./Badge.svelte";
 
     interface Props {
         title: string;
         description: string;
         link: string;
         img: string;
+        badges?: string[];
         techStack?: string[];
     }
 
-    let { title, description, link, img, techStack = [] }: Props = $props();
+    let {
+        title,
+        description,
+        link,
+        img,
+        badges = [],
+        techStack = [],
+    }: Props = $props();
 </script>
 
 <article
@@ -37,6 +46,14 @@
     </a>
 
     <div class="p-6 flex flex-col grow">
+        {#if badges.length > 0}
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+                {#each badges as badge (badge)}
+                    <Badge>{badge}</Badge>
+                {/each}
+            </div>
+        {/if}
+
         <h3 class="text-content text-xl font-bold mb-1">{title}</h3>
         <p class="text-content-secondary text-sm mb-6 grow">{description}</p>
 
