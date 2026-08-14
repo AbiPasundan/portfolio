@@ -1,8 +1,9 @@
 <script lang="ts">
   import Footer from "./lib/components/Footer.svelte";
   import Portfolio from "./lib/components/pages/Portfolio.svelte";
+  import Skills from "./lib/components/pages/Skills.svelte";
+  import Certificate from "./lib/components/pages/Certificate.svelte";
   import Tabs from "./lib/components/shared/Tabs.svelte";
-  import Modals from "./lib/components/shared/Modals.svelte";
   import Header from "./lib/components/Header.svelte";
   import { tabState } from "./lib/tabState.svelte";
 </script>
@@ -14,24 +15,16 @@
     class="max-w-4xl mx-auto bg-card rounded-[2.5rem] shadow-xl overflow-hidden relative border border-border"
   >
     <Header />
-    <Modals />
 
-    <div class="px-8 pb-12">
+    <div class="px-4 sm:px-8 pb-12">
       <Tabs />
-      <div class="px-8 pb-12">
+      <div class="px-2 sm:px-4 pb-12">
         {#if tabState.active === "portfolio"}
           <Portfolio />
         {:else if tabState.active === "skills"}
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum sequi
-            odio, aliquam sint beatae excepturi.
-          </p>
+          <Skills />
         {:else if tabState.active === "certificate"}
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa quos
-            porro at quae reiciendis amet! ipsum dolor sit amet consectetur
-            adipisicing elit. Harum sequi odio, aliquam sint beatae excepturi.
-          </p>
+          <Certificate />
         {/if}
       </div>
       <Footer />
