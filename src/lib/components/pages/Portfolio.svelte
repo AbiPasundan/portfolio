@@ -1,135 +1,83 @@
 <script lang="ts">
     import Card from "../shared/Card.svelte";
+    import FilterableList from "../shared/filter/FilterableList.svelte";
+    import {
+        getProjectTypeLabel,
+        getTechLabel,
+        projects,
+        type Project,
+    } from "@/lib/data/projects";
+    import {
+        getUniqueValues,
+        textCollator,
+        type FilterGroupConfig,
+        type SortComparator,
+        type SortOption,
+    } from "@/lib/utils/filter";
 
-    import jokesImg from "@/assets/img/project/jokes2bapak.png";
-    import masjidImg from "@/assets/img/project/masjid.png";
-    import aiSalesImg from "@/assets/img/project/ai-sales.png";
-    import hifzhiImg from "@/assets/img/project/hifzhi.png";
-    import portfolioImg from "@/assets/img/project/portfolio.png";
-    import coffeeShopImg from "@/assets/img/project/coffeeshop.png";
-    import sortlinkImg from "@/assets/img/project/sortlink.png";
+    type SortKey = "newest" | "oldest" | "name-asc" | "name-desc";
 
-    interface Project {
-        id: number;
-        title: string;
-        description: string;
-        link: string;
-        img: string;
-        // Iconify icon names, e.g. "simple-icons:react"
-        techStack: string[];
-    }
+    const DEFAULT_SORT: SortKey = "newest";
 
-    const projects: Project[] = [
+    const filterGroups: FilterGroupConfig[] = [
         {
-            id: 7,
-            title: "Jokes2Bapak",
-            description:
-                "Fun Project untuk membagikan lelucon khas bapak-bapak secara acak.",
-            link: "https://github.com/AbiPasundan/jokesbapak2",
-            img: jokesImg,
-            techStack: [
-                "simple-icons:react",
-                "simple-icons:typescript",
-                "simple-icons:netlify",
-                "simple-icons:mui",
-            ],
+            key: "projectTypes",
+            label: "Project Type",
+            options: getUniqueValues(projects, "projectTypes", {
+                formatLabel: getProjectTypeLabel,
+            }),
         },
         {
-            id: 6,
-            title: "Masjid Website",
-            description:
-                "Community Project untuk keperluan informasi dan kegiatan Masjid Jami As-Sunnah.",
-            link: "https://github.com/AbiPasundan/Jamiassunnah",
-            img: masjidImg,
-            techStack: [
-                "simple-icons:tailwindcss",
-                "tabler:brand-threejs",
-                "simple-icons:javascript",
-            ],
-        },
-        {
-            id: 5,
-            title: "AI Sales Page Generator",
-            description:
-                "Aplikasi cerdas untuk membuat halaman penjualan secara otomatis menggunakan AI.",
-            link: "https://github.com/AbiPasundan/ai-sales-page-generator",
-            img: aiSalesImg,
-            techStack: [
-                "simple-icons:react",
-                "simple-icons:tailwindcss",
-                "simple-icons:laravel",
-                "simple-icons:typescript",
-            ],
-        },
-        {
-            id: 4,
-            title: "Hifzhi",
-            description: "Hifzhi - A Web Application for Quran Memorization",
-            link: "https://github.com/rezafauzan/hifzhi",
-            img: hifzhiImg,
-            techStack: [
-                "simple-icons:react",
-                "simple-icons:javascript",
-                "tabler:brand-golang",
-                "simple-icons:postgresql",
-                "simple-icons:tailwindcss",
-            ],
-        },
-        {
-            id: 3,
-            title: "Portfolio Website",
-            description:
-                "Website portofolio pribadi untuk memamerkan proyek dan pengalaman.",
-            link: "https://github.com/AbiPasundan/portfolio",
-            img: portfolioImg,
-            techStack: [
-                "simple-icons:react",
-                "simple-icons:tailwindcss",
-                "simple-icons:javascript",
-                "simple-icons:nginx",
-            ],
-        },
-        {
-            id: 2,
-            title: "Coffee Shop",
-            description:
-                "Tampilan antarmuka interaktif untuk website pemesanan kedai kopi.",
-            link: "https://github.com/AbiPasundan/koda-b6-react",
-            img: coffeeShopImg,
-            techStack: [
-                "tabler:brand-golang",
-                "simple-icons:netlify",
-                "simple-icons:tailwindcss",
-                "simple-icons:react",
-                "simple-icons:nginx",
-                "simple-icons:postgresql",
-            ],
-        },
-        {
-            id: 1,
-            title: "Sortlink",
-            description: "Layanan pemendek URL yang cepat dan mudah digunakan.",
-            link: "https://github.com/AbiPasundan/sortlink",
-            img: sortlinkImg,
-            techStack: [
-                "tabler:brand-golang",
-                "simple-icons:tailwindcss",
-                "simple-icons:react",
-                "simple-icons:netlify",
-                "simple-icons:postgresql",
-            ],
+            key: "techStack",
+            label: "Tech Stack",
+            options: getUniqueValues(projects, "techStack", {
+                formatLabel: getTechLabel,
+            }),
         },
     ];
+
+    const sortOptions: (SortOption & { value: SortKey })[] = [
+        { value: "newest", label: "Newest" },
+        { value: "oldest", label: "Oldest" },
+        { value: "name-asc", label: "Name A-Z" },
+        { value: "name-desc", label: "Name Z-A" },
+    ];
+
+    const sorters: Record<SortKey, SortComparator<Project>> = {
+        newest: (a, b) => b.id - a.id,
+        oldest: (a, b) => a.id - b.id,
+        "name-asc": (a, b) => textCollator.compare(a.title, b.title),
+        "name-desc": (a, b) => textCollator.compare(b.title, a.title),
+    };
 </script>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-    {#each projects as project (project.id)}
+<FilterableList
+    items={projects}
+    groups={filterGroups}
+    {sortOptions}
+    {sorters}
+    searchFields={["title", "description"]}
+    defaultSort={DEFAULT_SORT}
+    itemLabel="project"
+    searchPlaceholder="Search project..."
+    searchLabel="Search project"
+    sortLabel="Sort project"
+    empty={{
+        title: "No matching projects",
+        description:
+            "Try changing your search keywords or reducing the currently active filters.",
+        icon: "tabler:folder-off",
+    }}
+    gridClass="grid grid-cols-1 md:grid-cols-2 gap-8"
+>
+    {#snippet item(project)}
         <Card
             title={project.title}
             description={project.description}
             link={project.link}
             img={project.img}
+            badges={project.projectTypes.map(getProjectTypeLabel)}
             techStack={project.techStack}
         />
-    {/each}
-</div>
+    {/snippet}
+</FilterableList>
