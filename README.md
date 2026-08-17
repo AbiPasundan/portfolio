@@ -2,150 +2,111 @@
 
 <div align="center">
 
-![Javascript](https://img.shields.io/badge/Javascript-F7DF1E?style=for-the-badge&logo=Javascript&logoColor=323330) ![NodeJs](https://img.shields.io/badge/NodeJs-F7DF1E?style=for-the-badge&logo=NodeJs&logoColor=323330) ![tailwindcss](https://img.shields.io/badge/tailwindcss-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=0F172A) ![React](https://img.shields.io/badge/React-61DBFB?style=for-the-badge&logo=React&logoColor=282C34)
+![Svelte](https://img.shields.io/badge/Svelte_5-FF3E00?style=for-the-badge&logo=svelte&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=0F172A) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
 </div>
 
-Modern personal portfolio website built using ReactJS and Tailwind CSS.
+Personal portfolio website built with **Svelte 5**, **TypeScript**, **Tailwind CSS v4**, and **Vite**. Designed as a clean, responsive single-page application showcasing projects, technical skills, and certificates with interactive search, filtering, sorting, and light/dark mode.
 
-This project showcases personal projects, skills, experience, and contact information in a clean, responsive interface optimized for desktop and mobile devices.
-
----
-
-## Preview
-
-<div style="display: flex; align-items: center; justify-content: center; gap: 20px;">
-
-  ![Demo Main Page](/public/project.gif)
-
-  ![Demo Contact Page](/public/contact.gif)
-
-</div>
-
----
-
-## Tech Stack
-
-* ReactJS
-* Tailwind CSS
-* Vite
-* JavaScript (ES6+)
-* Responsive Design
-* Dark Mode Support
-
----
-
-## Design Reference
-
-UI design inspired by Figma Community:
-
-[Figma Design Reference](https://www.figma.com/design/MPkN5B7VSKV1nTxq2YvYmA/simply-portfolio-desing--Community-?node-id=0-1&p=f&t=nt1Wxu6tiC2ZWG9e-0)
+**Live Demo:** [wildan-nursyamsi.netlify.app](https://wildan-nursyamsi.netlify.app)
 
 ---
 
 ## Features
 
-* Responsive layout for desktop, tablet, and mobile
-* Dark / Light mode toggle
-* Smooth scrolling navigation
-* Animated UI sections
-* Project showcase section
-* Skills section
-* Contact section
-* Clean and minimal portfolio design
+- **Tabbed Showcase:** Switch seamlessly between **Portfolio**, **Skills**, and **Certificate** views.
+- **Search, Filter & Sort:** Real-time keyword search, multi-select category/tag filters, and locale-aware sorting powered by a shared generic `FilterableList` component and `src/lib/utils/filter.ts`.
+- **Light / Dark Theme:** Persistent theme toggle in the header (`src/lib/theme.svelte.ts`).
+- **Profile & Contact:** Hero header with social links (GitHub, daily.dev, LinkedIn), downloadable CV (`public/CV-Muhamad-Wildan-Nursyamsi.pdf`), and an interactive contact modal.
+- **Responsive & Accessible:** Mobile-first layout, keyboard focus indicators, and ARIA attributes for filter controls and modals.
 
 ---
 
-## Installation
+## Tech Stack
 
-Clone this repository:
+- **Framework:** Svelte 5 (Runes & Snippets)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Icons:** `@iconify/svelte`
+- **Build Tool:** Vite
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+
+### Installation
 
 ```bash
 git clone https://github.com/AbiPasundan/portfolio
-```
-
-Move into the project directory:
-
-```bash
 cd portfolio
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Run development server:
+### Available Scripts
 
-```bash
-npm run dev
-```
-
----
-
-## Build for Production
-
-```bash
-npm run build
-```
-
-Preview production build:
-
-```bash
-npm run preview
-```
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the local development server |
+| `npm run check` | Run `svelte-check` and TypeScript type checking |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
 
 ---
 
-## Folder Structure
+## Project Structure
 
-```bash
-# src/
-# ├── assets/
-# ├── components/
-# ├── layouts/
-# ├── pages/
-# ├── hooks/
-# ├── styles/
-# ├── App.jsx
-# └── main.jsx
+```text
+├── public/
+│   └── CV-Muhamad-Wildan-Nursyamsi.pdf
+├── src/
+│   ├── assets/                     # Hero and project preview images
+│   ├── lib/
+│   │   ├── components/
+│   │   │   ├── pages/              # Tab views (Portfolio, Skills, Certificate)
+│   │   │   ├── shared/             # Reusable UI (Badge, Card, Modals, Tabs)
+│   │   │   │   └── filter/         # FilterableList, FilterToolbar, EmptyFilterState
+│   │   │   ├── Footer.svelte
+│   │   │   └── Header.svelte
+│   │   ├── data/                   # Typed datasets (projects, skills, certificates)
+│   │   ├── utils/
+│   │   │   └── filter.ts           # Search, filter, sort, and collator utilities
+│   │   ├── tabState.svelte.ts      # Active tab state
+│   │   └── theme.svelte.ts         # Light/dark theme state
+│   ├── App.svelte
+│   ├── app.css
+│   └── main.ts
+├── index.html
+├── package.json
+├── svelte.config.js
+└── vite.config.ts
 ```
 
 ---
 
 ## Customization
 
-You can easily customize:
+- **Projects, Skills, Certificates:** Update the typed data arrays in `src/lib/data/projects.ts`, `src/lib/data/skills.ts`, and `src/lib/data/certificates.ts`.
+- **Profile, Social Links & Contact:** Edit `src/lib/components/Header.svelte` and `src/lib/components/Footer.svelte`.
+- **Resume / CV:** Replace `public/CV-Muhamad-Wildan-Nursyamsi.pdf` and update the import path in `src/lib/components/Header.svelte` if renamed.
+- **Theme Tokens:** Adjust colors and CSS variables in `src/app.css`.
 
-* Personal information
-* Projects section
-* Skills list
-* Theme colors
-* Social media links
-* Resume download link
-* Contact details
+---
+
+## Design Reference
+
+UI design inspired by Figma Community:
+[Simply Portfolio Design (Community)](https://www.figma.com/design/MPkN5B7VSKV1nTxq2YvYmA/simply-portfolio-desing--Community-?node-id=0-1&p=f&t=nt1Wxu6tiC2ZWG9e-0)
 
 ---
 
 ## Deployment
 
-You can deploy this project using:
-
-* Vercel
-* Netlify
-* GitHub Pages
-* Cloudflare Pages
-
----
-
-## Live Demo
-
-Add your deployed portfolio link here:
-
-```txt
-https://wildan-nursyamsi.netlify.app
-```
+Build the static output with `npm run build` and deploy the `dist/` directory to any static hosting provider such as **Netlify**, **Vercel**, **Cloudflare Pages**, or **GitHub Pages**.
 
 ---
 
@@ -157,8 +118,8 @@ This project is licensed under the MIT License.
 
 ## Author
 
-Built by Muhamad Wildan Nursyamsi.
+**Muhamad Wildan Nursyamsi**
 
-GitHub: [https://github.com/AbiPasundan](https://github.com/AbiPasundan)
-LinkedIn: [https://linkedin.com/in/muhamad-wildan-nursyamsi](https://linkedin.com/in/muhamad-wildan-nursyamsi)
-Portfolio: [https://wildan-nursyamsi.netlify.app](https://wildan-nursyamsi.netlify.app)
+- GitHub: [github.com/AbiPasundan](https://github.com/AbiPasundan)
+- LinkedIn: [linkedin.com/in/muhamad-wildan-nursyamsi](https://linkedin.com/in/muhamad-wildan-nursyamsi)
+- Portfolio: [wildan-nursyamsi.netlify.app](https://wildan-nursyamsi.netlify.app)
