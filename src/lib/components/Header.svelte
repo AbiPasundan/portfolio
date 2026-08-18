@@ -3,6 +3,7 @@
     import me from "@/assets/img/me-1mb.jpeg";
     import cv from "/CV-Muhamad-Wildan-Nursyamsi.pdf";
     import { theme } from "../theme.svelte";
+    import ProfilePhoto from "./ProfilePhoto.svelte";
     import Modals from "./shared/Modals.svelte";
 
     let showContactModal = $state(false);
@@ -37,17 +38,7 @@
     >
         {theme.value === "dark" ? "☀️" : "🌙"}
     </button>
-    <div class="relative group">
-        <div
-            class="w-32 h-32 rounded-full border-4 border-accent p-1 overflow-hidden"
-        >
-            <img
-                src={me}
-                alt="Wildan Nursyamsi"
-                class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500"
-            />
-        </div>
-    </div>
+    <ProfilePhoto src={me} alt="Wildan Nursyamsi" />
 
     <h1 class="mt-4 text-3xl font-bold tracking-tight">Wildan Nursyamsi</h1>
     <p class="text-content-secondary font-medium">Software Engineer</p>
