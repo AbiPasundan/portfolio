@@ -1,5 +1,6 @@
 <script lang="ts">
     import Icon from "@iconify/svelte";
+    import me from "@/assets/img/me-1mb.jpeg";
     import cv from "/CV-Muhamad-Wildan-Nursyamsi.pdf";
     import { theme } from "../theme.svelte";
     import Modals from "./shared/Modals.svelte";
@@ -41,7 +42,7 @@
             class="w-32 h-32 rounded-full border-4 border-accent p-1 overflow-hidden"
         >
             <img
-                src="https://wildan-nursyamsi.netlify.app/assets/masjid-mlnMq4_N.png"
+                src={me}
                 alt="Wildan Nursyamsi"
                 class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500"
             />
