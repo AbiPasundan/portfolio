@@ -1,10 +1,10 @@
-import jokesImg from "@/assets/img/project/jokes2bapak.png";
-import masjidImg from "@/assets/img/project/masjid.png";
-import aiSalesImg from "@/assets/img/project/ai-sales.png";
-import hifzhiImg from "@/assets/img/project/hifzhi.png";
-import portfolioImg from "@/assets/img/project/portfolio.png";
-import coffeeShopImg from "@/assets/img/project/coffeeshop.png";
-import sortlinkImg from "@/assets/img/project/sortlink.png";
+import jokesImg from "@/assets/img/project/jokes2bapak.webp";
+import masjidImg from "@/assets/img/project/masjid.webp";
+import aiSalesImg from "@/assets/img/project/ai-sales.webp";
+import hifzhiImg from "@/assets/img/project/hifzhi.webp";
+import portfolioImg from "@/assets/img/project/portfolio.webp";
+import coffeeShopImg from "@/assets/img/project/coffeeshop.webp";
+import sortlinkImg from "@/assets/img/project/sortlink.webp";
 
 export interface Project {
     id: number;

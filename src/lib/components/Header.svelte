@@ -1,6 +1,6 @@
 <script lang="ts">
     import Icon from "@iconify/svelte";
-    import me from "@/assets/img/me-1mb.jpeg";
+    import me from "@/assets/img/me.webp";
     import cv from "/CV-Muhamad-Wildan-Nursyamsi.pdf";
     import { theme } from "../theme.svelte";
     import ProfilePhoto from "./ProfilePhoto.svelte";
@@ -114,7 +114,7 @@
 
     <Modals bind:showModal={showContactModal}>
         {#snippet header()}
-            <h1 class="text-xl font-bold text-content">Contact Me</h1>
+            <h2 class="text-xl font-bold text-content">Contact Me</h2>
         {/snippet}
 
         {#if submitted}
