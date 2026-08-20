@@ -49,6 +49,9 @@
         "name-asc": (a, b) => textCollator.compare(a.title, b.title),
         "name-desc": (a, b) => textCollator.compare(b.title, a.title),
     };
+
+    // Card shown first under the default "newest" sort; it is the mobile LCP element.
+    const lcpProjectId = Math.max(...projects.map((p) => p.id));
 </script>
 
 <FilterableList
@@ -78,6 +81,7 @@
             img={project.img}
             badges={project.projectTypes.map(getProjectTypeLabel)}
             techStack={project.techStack}
+            priority={project.id === lcpProjectId}
         />
     {/snippet}
 </FilterableList>
