@@ -23,11 +23,23 @@
         <img
             {src}
             {alt}
+            width="512"
+            height="512"
+            fetchpriority="high"
+            decoding="async"
             class="w-full h-full object-cover rounded-full grayscale group-hover:grayscale-0 transition-all duration-500"
         />
     </div>
 </button>
 
 <Modals bind:showModal={open} ariaLabel={alt} closeLabel="Close">
-    <img {src} {alt} class="w-full aspect-square rounded-2xl object-cover" />
+    <img
+        {src}
+        {alt}
+        width="512"
+        height="512"
+        loading="lazy"
+        decoding="async"
+        class="w-full aspect-square rounded-2xl object-cover"
+    />
 </Modals>
