@@ -1,6 +1,7 @@
 <script lang="ts">
     import Icon from "@iconify/svelte";
     import Badge from "./Badge.svelte";
+    import { getTechLabel } from "@/lib/data/projects";
 
     interface Props {
         title: string;
@@ -9,6 +10,7 @@
         img: string;
         badges?: string[];
         techStack?: string[];
+        priority?: boolean;
     }
 
     let {
@@ -18,6 +20,7 @@
         img,
         badges = [],
         techStack = [],
+        priority = false,
     }: Props = $props();
 </script>
 
@@ -34,7 +37,11 @@
         <img
             src={img}
             alt={title}
-            loading="lazy"
+            width="800"
+            height="450"
+            loading={priority ? "eager" : "lazy"}
+            fetchpriority={priority ? "high" : "auto"}
+            decoding="async"
             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
         />
         <div
@@ -62,8 +69,11 @@
                 {#each techStack as tech}
                     <div
                         class="p-2 bg-card/70 rounded-full hover:bg-card transition-colors"
+                        title={getTechLabel(tech)}
+                        aria-label={getTechLabel(tech)}
+                        role="img"
                     >
-                        <Icon icon={tech} width={24} height={24} />
+                        <Icon icon={tech} width={24} height={24} aria-hidden="true" />
                     </div>
                 {/each}
             </div>
