@@ -16,18 +16,41 @@
   >
     <Header />
 
-    <div class="px-4 sm:px-8 pb-12">
+    <main class="px-4 sm:px-8">
       <Tabs />
       <div class="px-2 sm:px-4 pb-12">
-        {#if tabState.active === "portfolio"}
+        <div
+          id="panel-portfolio"
+          role="tabpanel"
+          aria-labelledby="tab-portfolio"
+          tabindex="0"
+          hidden={tabState.active !== "portfolio"}
+        >
+          <h2 class="sr-only">Projects</h2>
           <Portfolio />
-        {:else if tabState.active === "skills"}
+        </div>
+        <div
+          id="panel-skills"
+          role="tabpanel"
+          aria-labelledby="tab-skills"
+          tabindex="0"
+          hidden={tabState.active !== "skills"}
+        >
+          <h2 class="sr-only">Skills</h2>
           <Skills />
-        {:else if tabState.active === "certificate"}
+        </div>
+        <div
+          id="panel-certificate"
+          role="tabpanel"
+          aria-labelledby="tab-certificate"
+          tabindex="0"
+          hidden={tabState.active !== "certificate"}
+        >
+          <h2 class="sr-only">Certificates</h2>
           <Certificate />
-        {/if}
+        </div>
       </div>
-      <Footer />
-    </div>
+    </main>
+    <Footer />
   </div>
 </div>
