@@ -23,10 +23,30 @@
         showContactModal = true;
     }
 
-    function handleSubmit(e: SubmitEvent) {
+    async function handleSubmit(e: SubmitEvent) {
         e.preventDefault();
-        submitted = true;
-        formData = { name: "", email: "", subject: "", message: "" };
+
+        const form = e.currentTarget as HTMLFormElement;
+        const body = new URLSearchParams(
+            new FormData(form) as unknown as Record<string, string>,
+        ).toString();
+
+        try {
+            const res = await fetch("/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body,
+            });
+            if (!res.ok) throw new Error(`Status ${res.status}`);
+
+            submitted = true;
+            formData = { name: "", email: "", subject: "", message: "" };
+        } catch (err) {
+            console.error(err);
+            alert("Gagal mengirim pesan, coba lagi.");
+        }
     }
 </script>
 
@@ -133,8 +153,17 @@
                 id="contact-form"
                 method="POST"
                 onsubmit={handleSubmit}
+                name="contact"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
                 class="flex flex-col gap-4"
             >
+                <input type="hidden" name="form-name" value="contact" />
+                <p class="hidden">
+                    <label>
+                        Don't fill this out: <input name="bot-field" />
+                    </label>
+                </p>
                 <div class="flex flex-col gap-1.5">
                     <label
                         for="contact-name"
