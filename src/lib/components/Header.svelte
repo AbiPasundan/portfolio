@@ -155,7 +155,7 @@
                 onsubmit={handleSubmit}
                 name="contact"
                 data-netlify="true"
-                netlify-honeypot="bot-field"
+                data-netlify-honeypot="bot-field"
                 class="flex flex-col gap-4"
             >
                 <input type="hidden" name="form-name" value="contact" />
