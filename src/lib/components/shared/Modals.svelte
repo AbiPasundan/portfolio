@@ -115,6 +115,13 @@
 <style>
     dialog:modal {
         overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+
+    @supports not (scrollbar-width: none) {
+        dialog:modal::-webkit-scrollbar {
+            display: none;
+        }
     }
 
     dialog[open] {
