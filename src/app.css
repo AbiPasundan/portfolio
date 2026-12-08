@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg-page: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-muted: #E2E8F0;
+  --border: #CBD5E1;
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #56657A;
+  --accent: #FFC800;
+  --accent-text: #B45309;
+  --on-accent: #111827;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0B1120;
+  --bg-card: #111827;
+  --bg-muted: #1E293B;
+  --border: #263449;
+  --text: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #8896AB;
+  --accent: #FFC800;
+  --accent-text: #FBBF24;
+  --on-accent: #111827;
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-card: var(--bg-card);
+  --color-muted: var(--bg-muted);
+  --color-border: var(--border);
+  --color-content: var(--text);
+  --color-content-secondary: var(--text-secondary);
+  --color-content-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+}
