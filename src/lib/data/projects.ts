@@ -5,6 +5,9 @@ import hifzhiImg from "@/assets/img/project/hifzhi.webp";
 import portfolioImg from "@/assets/img/project/portfolio.webp";
 import coffeeShopImg from "@/assets/img/project/coffeeshop.webp";
 import sortlinkImg from "@/assets/img/project/sortlink.webp";
+import tikitiki from "@/assets/img/project/tikitiki.webp";
+import last30days from "@/assets/img/project/last30days.webp";
+import jobFinder from "@/assets/img/project/job-finder.webp";
 
 export interface Project {
     id: number;
@@ -35,6 +38,8 @@ export const techLabelMap: Record<string, string> = {
     "tabler:brand-golang": "Go",
     "simple-icons:postgresql": "PostgreSQL",
     "simple-icons:nginx": "Nginx",
+    "simple-icons:markdown": "markdown",
+    "simple-icons:claude": "claude",
 };
 
 function toTitleCase(raw: string): string {
@@ -60,6 +65,45 @@ export function getTechLabel(iconId: string): string {
 }
 
 export const projects: Project[] = [
+    {
+        id: 10,
+        title: "job-finder",
+        description:
+            "Web app for colleting job post",
+        link: "https://github.com/AbiPasundan/job-finder",
+        img: jobFinder,
+        projectTypes: ["open source", "cli"],
+        techStack: [
+            "simple-icons:claude",
+            "simple-icons:svelte",
+            "simple-icons:tailwindcss",
+            "simple-icons:typescript",
+        ],
+    },
+    {
+        id: 9,
+        title: "tikitiki",
+        description:
+            "TUI app for typing test",
+        link: "https://github.com/AbiPasundan/tikitiki",
+        img: tikitiki,
+        projectTypes: ["open source", "cli"],
+        techStack: [
+            "simple-icons:go",
+        ],
+    },
+    {
+        id: 8,
+        title: "Last 30 Days Skill",
+        description:
+            "Contribute to Documentation create README for Indonesian version",
+        link: "github.com/mvanhorn/last30days-skill",
+        img: last30days,
+        projectTypes: ["open source"],
+        techStack: [
+            "simple-icons:markdown",
+        ],
+    },
     {
         id: 7,
         title: "Jokes2Bapak",

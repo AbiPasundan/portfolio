@@ -18,37 +18,37 @@
 
     <main class="px-4 sm:px-8">
       <Tabs />
-      <div class="px-2 sm:px-4 pb-12">
-        <div
+      <div class="px-2 sm:px-4 pb-12 space-y-12">
+        <section
           id="panel-portfolio"
-          role="tabpanel"
-          aria-labelledby="tab-portfolio"
-          tabindex="0"
-          hidden={tabState.active !== "portfolio"}
+          aria-labelledby="heading-portfolio"
+          hidden={tabState.active !== "all" && tabState.active !== "portfolio"}
         >
-          <h2 class="sr-only">Projects</h2>
+          <h2 id="heading-portfolio" class="text-xl font-bold mb-6 text-content">
+            Projects
+          </h2>
           <Portfolio />
-        </div>
-        <div
+        </section>
+        <section
           id="panel-skills"
-          role="tabpanel"
-          aria-labelledby="tab-skills"
-          tabindex="0"
-          hidden={tabState.active !== "skills"}
+          aria-labelledby="heading-skills"
+          hidden={tabState.active !== "all" && tabState.active !== "skills"}
         >
-          <h2 class="sr-only">Skills</h2>
+          <h2 id="heading-skills" class="text-xl font-bold mb-6 text-content">
+            Skills
+          </h2>
           <Skills />
-        </div>
-        <div
+        </section>
+        <section
           id="panel-certificate"
-          role="tabpanel"
-          aria-labelledby="tab-certificate"
-          tabindex="0"
-          hidden={tabState.active !== "certificate"}
+          aria-labelledby="heading-certificate"
+          hidden={tabState.active !== "all" && tabState.active !== "certificate"}
         >
-          <h2 class="sr-only">Certificates</h2>
+          <h2 id="heading-certificate" class="text-xl font-bold mb-6 text-content">
+            Certificates
+          </h2>
           <Certificate />
-        </div>
+        </section>
       </div>
     </main>
     <Footer />

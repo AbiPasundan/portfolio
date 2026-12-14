@@ -40,3 +40,12 @@
   --color-accent-text: var(--accent-text);
   --color-on-accent: var(--on-accent);
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

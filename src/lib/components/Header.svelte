@@ -50,7 +50,7 @@
     }
 </script>
 
-<div class="flex flex-col items-center pt-12 pb-8 px-6 text-center">
+<header class="flex flex-col items-center pt-12 pb-8 px-6 text-center">
     <button
         onclick={() => theme.toggle()}
         aria-label="Ganti tema"
@@ -295,4 +295,4 @@
             {/if}
         {/snippet}
     </Modals>
-</div>
+</header>
