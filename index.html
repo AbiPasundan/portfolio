@@ -34,24 +34,52 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Wildan Nursyamsi",
-        "alternateName": "Muhamad Wildan Nursyamsi",
-        "jobTitle": "Software Engineer",
-        "url": "https://wildan-nursyamsi.netlify.app/",
-        "image": "https://wildan-nursyamsi.netlify.app/me.webp",
-        "sameAs": [
-          "https://github.com/AbiPasundan",
-          "https://linkedin.com/in/muhamad-wildan-nursyamsi",
-          "https://daily.dev/wildannursyamsi",
-          "https://codepolitan.com/c/ACDYTHZ/",
-          "https://dev.to/abipasundan",
-          "https://medium.com/@muhamad11wildan4n",
-          "https://himalayas.app/@wildannursyamsi",
-          "https://kompasiana.com/muhamad1242266",
-          "https://instagram.com/wldan.nursyamsi"
-        ],
-        "knowsAbout": ["Go", "React", "Svelte", "Next", "TypeScript", "PostgreSQL", "Docker"]
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://wildan-nursyamsi.netlify.app/#website",
+            "url": "https://wildan-nursyamsi.netlify.app/",
+            "name": "Wildan Nursyamsi",
+            "alternateName": ["WN", "wildan-nursyamsi.netlify.app"],
+            "description": "Portfolio Wildan Nursyamsi, Software Engineer who builds web apps and REST APIs with Go, React, Svelte, and PostgreSQL.",
+            "publisher": {
+              "@id": "https://wildan-nursyamsi.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://wildan-nursyamsi.netlify.app/#profilepage",
+            "url": "https://wildan-nursyamsi.netlify.app/",
+            "name": "Wildan Nursyamsi — Software Engineer (Go, React, Svelte)",
+            "isPartOf": {
+              "@id": "https://wildan-nursyamsi.netlify.app/#website"
+            },
+            "mainEntity": {
+              "@id": "https://wildan-nursyamsi.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://wildan-nursyamsi.netlify.app/#person",
+            "name": "Wildan Nursyamsi",
+            "alternateName": "Muhamad Wildan Nursyamsi",
+            "jobTitle": "Software Engineer",
+            "url": "https://wildan-nursyamsi.netlify.app/",
+            "image": "https://wildan-nursyamsi.netlify.app/me.webp",
+            "sameAs": [
+              "https://github.com/AbiPasundan",
+              "https://linkedin.com/in/muhamad-wildan-nursyamsi",
+              "https://daily.dev/wildannursyamsi",
+              "https://codepolitan.com/c/ACDYTHZ/",
+              "https://dev.to/abipasundan",
+              "https://medium.com/@muhamad11wildan4n",
+              "https://himalayas.app/@wildannursyamsi",
+              "https://kompasiana.com/muhamad1242266",
+              "https://instagram.com/wldan.nursyamsi"
+            ],
+            "knowsAbout": ["Go", "React", "Svelte", "Next", "TypeScript", "PostgreSQL", "Docker"]
+          }
+        ]
       }
     </script>
 
